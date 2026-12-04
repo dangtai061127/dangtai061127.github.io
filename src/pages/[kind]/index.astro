@@ -1,18 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-export function getStaticPaths() { return [{ params: { kind: 'writeups' } }, { params: { kind: 'blog' } }]; }
+export function getStaticPaths() { return [{ params: { kind: 'writeups' } }, { params: { kind: 'blog' } }, { params: { kind: 'sherlocks' } }]; }
 const { kind } = Astro.params;
-const posts = (await getCollection(kind as any, (p: any) => !p.data.draft)).sort((a: any, b: any) => +b.data.date - +a.data.date);
+// Sherlocks is not its own collection: it lists the writeups tagged "Sherlock"
+const sherlocks = kind === 'sherlocks';
+const base = sherlocks ? 'writeups' : kind;
+const posts = (await getCollection(base as any, (p: any) => !p.data.draft && (!sherlocks || p.data.tags.includes('Sherlock')))).sort((a: any, b: any) => +b.data.date - +a.data.date);
 const tags = [...new Set(posts.flatMap((p: any) => p.data.tags))].sort();
-const title = kind === 'writeups' ? 'Writeups' : 'Blog';
+const title = sherlocks ? 'HTB Sherlocks' : kind === 'writeups' ? 'Writeups' : 'Blog';
 ---
 <Base title={title}>
   <h1>{title}</h1>
   {tags.length > 0 && <div id="filters" role="group" aria-label="Filter by tag">{tags.map((t: string) => <button class="chip cut" aria-pressed="false" data-tag={t}>{t}</button>)}</div>}
   {posts.length === 0 && <p class="dim">No posts yet. Publish your first one from /admin.</p>}
   {posts.map((p: any) => (
-    <a class:list={['post', { 'has-img': p.data.image }]} href={`/${kind}/${p.id}/`} data-tags={p.data.tags.join(',')}>
+    <a class:list={['post', { 'has-img': p.data.image }]} href={`/${base}/${p.id}/`} data-tags={p.data.tags.join(',')}>
       <div>
         <time>{p.data.date.toISOString().slice(0, 10)}{p.data.platform ? `  ${p.data.platform}` : ''}</time> {p.data.difficulty && <span class:list={['diff', p.data.difficulty.toLowerCase()]}>{p.data.difficulty}</span>}
         <h2>{p.data.title}</h2><p>{p.data.summary}</p>{p.data.tags.map((t: string) => <span class="chip cut">{t}</span>)}

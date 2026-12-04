@@ -18,7 +18,7 @@ collections:
       - { name: featured, label: "Featured on home page", widget: boolean, required: false, default: false }
       - { name: tools, label: Tools, widget: list, required: false }
       - { name: mitre, label: "MITRE ATT&CK IDs (e.g. T1059.001)", widget: list, required: false }
-      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: tags, label: "Tags (add Sherlock to list it under Sherlocks)", widget: list, required: false }
       - { name: draft, label: "Draft (hidden from site)", widget: boolean, default: true }
       - { name: body, label: Content, widget: markdown }
   - name: blog
