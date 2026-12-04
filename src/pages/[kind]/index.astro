@@ -12,13 +12,13 @@ const title = sherlocks ? 'HTB Sherlocks' : kind === 'writeups' ? 'Writeups' : '
 ---
 <Base title={title}>
   <h1>{title}</h1>
-  {tags.length > 0 && <div id="filters" role="group" aria-label="Filter by tag">{tags.map((t: string) => <button class="chip cut" aria-pressed="false" data-tag={t}>{t}</button>)}</div>}
+  {tags.length > 0 && <div id="filters" role="group" aria-label="Filter by tag">{tags.map((t: string) => <button class="chip" aria-pressed="false" data-tag={t}>{t}</button>)}</div>}
   {posts.length === 0 && <p class="dim">No posts yet. Publish your first one from /admin.</p>}
   {posts.map((p: any) => (
     <a class:list={['post', { 'has-img': p.data.image }]} href={`/${base}/${p.id}/`} data-tags={p.data.tags.join(',')}>
       <div>
-        <time>{p.data.date.toISOString().slice(0, 10)}{p.data.platform ? `  ${p.data.platform}` : ''}</time> {p.data.difficulty && <span class:list={['diff', p.data.difficulty.toLowerCase()]}>{p.data.difficulty}</span>}
-        <h2>{p.data.title}</h2><p>{p.data.summary}</p>{p.data.tags.map((t: string) => <span class="chip cut">{t}</span>)}
+        <time>{p.data.date.toISOString().slice(0, 10)}{p.data.platform ? `, ${p.data.platform}` : ''}</time> {p.data.difficulty && <span class:list={['diff', p.data.difficulty.toLowerCase()]}>{p.data.difficulty}</span>}
+        <h2>{p.data.title}</h2><p>{p.data.summary}</p>{p.data.tags.map((t: string) => <span class="chip">{t}</span>)}
       </div>
       {p.data.image && <img class:list={{ 'sherlock-art': p.data.tags.includes('Sherlock') }} src={p.data.image} alt="" loading="lazy" />}
     </a>
