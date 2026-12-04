@@ -3,12 +3,14 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { links, profile } from '../site';
 const writeups = (await getCollection('writeups', (p: any) => !p.data.draft)).sort((a: any, b: any) => +b.data.date - +a.data.date);
-const featured = writeups.filter((p: any) => p.data.featured).slice(0, 3);
-const cases = featured.length ? featured : writeups.slice(0, 3);
+// featured posts if any are marked, otherwise the latest three
+const pick = (list: any[]) => { const f = list.filter(p => p.data.featured); return (f.length ? f : list).slice(0, 3); };
+const cases = pick(writeups.filter((p: any) => p.data.platform === 'BTLO'));
+const sherlocks = pick(writeups.filter((p: any) => p.data.tags.includes('Sherlock')));
 const [first, ...rest] = cases as any[];
 const highlights = profile.achievements.slice(0, 3);
 const proven = new Set(writeups.flatMap((p: any) => p.data.tags));
-const sections = [cases.length && 'cases', highlights.length && 'highlights', profile.skills.length && 'skills'].filter(Boolean);
+const sections = [cases.length && 'cases', sherlocks.length && 'sherlocks', highlights.length && 'highlights', profile.skills.length && 'skills'].filter(Boolean);
 const num = (s: string) => String(sections.indexOf(s) + 1).padStart(2, '0');
 const words = profile.headline.trim().split(' ');
 const lastWord = words.pop();
@@ -41,7 +43,7 @@ const hrefOf = (p: any) => `/writeups/${p.id}/`;
 
   {first && (
     <section style="padding-top:18px">
-      <div class="h"><small>{num('cases')}</small><h2>Case files</h2></div>
+      <div class="h"><small>{num('cases')}</small><h2>BTLO case files</h2></div>
       <div class="cases">
         <div class="card big"><div>
           {first.data.image && <img src={first.data.image} alt="" />}
@@ -78,6 +80,26 @@ const hrefOf = (p: any) => `/writeups/${p.id}/`;
             </div></a>
           )}
         </div>
+      </div>
+    </section>
+  )}
+
+  {sherlocks.length > 0 && (
+    <section>
+      <div class="h"><small>{num('sherlocks')}</small><h2>HTB Sherlocks</h2></div>
+      <div class="sherlocks">
+        {sherlocks.map((p: any) => (
+          <a class="card" href={hrefOf(p)}><div>
+            {p.data.image && <img src={p.data.image} alt="" loading="lazy" />}
+            <div>
+              <span class="tag">{p.data.platform} {p.data.difficulty && <span class:list={['diff', p.data.difficulty.toLowerCase()]}>{p.data.difficulty}</span>} {p.data.category}</span>
+              <div class="title">{p.data.title}</div>
+              <p class="clamp">{p.data.summary}</p>
+              <div class="chips">{p.data.tags.map((t: string) => <span class="chip cut">{t}</span>)}</div>
+              <span class="go">Open case →</span>
+            </div>
+          </div></a>
+        ))}
       </div>
     </section>
   )}
@@ -127,6 +149,10 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--a1),var(--a2) 60%
 section{padding:58px 0 8px;position:relative}
 .cases{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
 .side{display:grid;gap:22px}
+.sherlocks{display:grid;gap:22px}
+.sherlocks .card{--c:#9FEF00}
+.sherlocks .card>div{display:flex;gap:32px;align-items:center}
+.sherlocks img{flex:none;width:170px;height:auto}
 .side .card:nth-child(3n+1){--c:var(--a3)}.side .card:nth-child(3n+2){--c:var(--a2)}
 .cases img{display:block;max-width:none;width:calc(100% + 64px);margin:-30px -32px 18px;height:170px;object-fit:cover;object-position:left top}
 .big img{width:calc(100% + 76px);margin:-36px -38px 20px;height:250px}
@@ -155,6 +181,8 @@ a.skill:hover{text-decoration:none;border-color:var(--cyan)}
   h1{font-size:46px}
   .hero,.cases,.band{grid-template-columns:1fr}
   .hero{min-height:0;padding-top:10px}
+  .sherlocks .card>div{flex-direction:column;align-items:flex-start;gap:18px;padding:28px 24px}
+  .sherlocks img{width:120px}
   .band>div+div{border-left:0;border-top:1px solid var(--line)}
   .skills{grid-template-columns:1fr 1fr}
   .emblem{order:-1}

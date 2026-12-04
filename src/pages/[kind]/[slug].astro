@@ -28,7 +28,7 @@ const hasMeta = !!(d.platform || d.difficulty || d.category || d.tools?.length |
       </nav>
     )}
     <article>
-      {d.image && <img class="banner" src={d.image} alt="" />}
+      {d.image && <img class:list={['banner', { 'sherlock-art': d.tags.includes('Sherlock') }]} src={d.image} alt="" />}
       <p class="pmeta">{d.date.toISOString().slice(0, 10)} · {minutes} min read <span id="views"></span></p>
       <h1>{d.title}</h1>
       {hasMeta && (
@@ -55,6 +55,7 @@ const hasMeta = !!(d.platform || d.difficulty || d.category || d.tools?.length |
 .art{padding-top:1.5rem;max-width:800px;margin:0 auto}
 article{min-width:0}
 .banner{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:left top;border:1px solid var(--line);margin-bottom:1.25rem}
+.banner.sherlock-art{width:180px;aspect-ratio:1;object-fit:contain;border:0}
 .toc{font:500 13.5px/1.4 var(--disp);border-left:1px solid var(--line);padding-left:16px;margin-bottom:2rem}
 .toc p{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
 .toc a{display:block;color:var(--soft);padding:4px 0}

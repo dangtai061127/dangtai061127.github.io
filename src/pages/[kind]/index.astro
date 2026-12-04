@@ -20,7 +20,7 @@ const title = sherlocks ? 'HTB Sherlocks' : kind === 'writeups' ? 'Writeups' : '
         <time>{p.data.date.toISOString().slice(0, 10)}{p.data.platform ? `  ${p.data.platform}` : ''}</time> {p.data.difficulty && <span class:list={['diff', p.data.difficulty.toLowerCase()]}>{p.data.difficulty}</span>}
         <h2>{p.data.title}</h2><p>{p.data.summary}</p>{p.data.tags.map((t: string) => <span class="chip cut">{t}</span>)}
       </div>
-      {p.data.image && <img src={p.data.image} alt="" loading="lazy" />}
+      {p.data.image && <img class:list={{ 'sherlock-art': p.data.tags.includes('Sherlock') }} src={p.data.image} alt="" loading="lazy" />}
     </a>
   ))}
 </Base>
