@@ -9,7 +9,7 @@ const pick = (list: any[]) => { const f = list.filter(p => p.data.featured); ret
 const btlo = writeups.filter((p: any) => p.data.platform === 'BTLO');
 const sherlocks = writeups.filter((p: any) => p.data.tags.includes('Sherlock'));
 const chapters = [
-  { title: 'BTLO case files', all: btlo, posts: pick(btlo), more: ['All writeups', '/writeups/'] },
+  { title: 'BTLO Investigations', all: btlo, posts: pick(btlo), more: ['All BTLO investigations', '/btlo/'] },
   { title: 'HTB Sherlocks', all: sherlocks, posts: pick(sherlocks), more: ['All Sherlocks', '/sherlocks/'] },
 ].filter(c => c.all.length);
 const highlights = profile.achievements.slice(0, 3) as any[];
@@ -22,19 +22,19 @@ const highlights = profile.achievements.slice(0, 3) as any[];
       {profile.lead && <p class="lead">{profile.lead}</p>}
       <div class="acts">
         {profile.cv && <a class="btn" href={profile.cv}>Download CV</a>}
-        <a class:list={['btn', { o: profile.cv }]} href="/writeups/">Read the case files</a>
+        <a class:list={['btn', { o: profile.cv }]} href="/btlo/">BTLO Investigations</a>
+        <a class="btn o" href="/sherlocks/">HTB Sherlocks</a>
       </div>
       <div class="plats">{links.map(([l, h]) => <a href={h}>{l}</a>)}</div>
     </div>
     <Avatar />
   </div>
 
-  {chapters.map((c, ci) => (
+  {chapters.map(c => (
     <section>
-      <div class="h"><small>{ci + 1}</small><h2>{c.title}</h2></div>
-      {c.posts.map((p: any, i: number) => (
-        <a class="entry" href={`/writeups/${p.id}/`}>
-          <b>{ci + 1}.{i + 1}</b>
+      <div class="h"><h2>{c.title}</h2></div>
+      {c.posts.map((p: any) => (
+        <a class="card entry" href={`/writeups/${p.id}/`}>
           <div>
             <h3>{p.data.title}</h3>
             <p class="where">{p.data.category} {p.data.difficulty && <span class:list={['diff', p.data.difficulty.toLowerCase()]}>{p.data.difficulty}</span>}</p>
@@ -43,13 +43,13 @@ const highlights = profile.achievements.slice(0, 3) as any[];
           {p.data.image && <img class:list={{ 'sherlock-art': p.data.tags.includes('Sherlock') }} src={p.data.image} alt="" loading="lazy" />}
         </a>
       ))}
-      {c.all.length > c.posts.length && <p class="more"><a href={c.more[1]}>{c.more[0]}</a></p>}
+      <p class="more"><a class="btn o" href={c.more[1]}>{c.more[0]}</a></p>
     </section>
   ))}
 
   {highlights.length > 0 && (
     <section>
-      <div class="h"><small>{chapters.length + 1}</small><h2>Highlights</h2></div>
+      <div class="h"><h2>Highlights</h2></div>
       <ul>{highlights.map(a => <li><b>{a.title}</b>{a.meta && <span class="dim">, {a.meta}</span>}</li>)}</ul>
     </section>
   )}
@@ -62,22 +62,18 @@ h1{font-size:68px;line-height:1.02;margin:0;text-wrap:balance}
 .lead{margin:14px 0 0;max-width:60ch}
 .acts{margin:28px 0 20px}
 section{padding-top:52px}
-.entry{display:grid;grid-template-columns:3rem 1fr 170px;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
-.entry:hover h3{color:var(--blue);text-decoration:underline}
-.entry>b{font:600 22px/1.2 var(--disp);color:var(--blue)}
+.entry{grid-template-columns:1fr 170px;align-items:start}
 .entry h3{font-size:28px;margin:0}
 .where{margin:2px 0 6px;font-size:15px;font-style:italic;color:var(--dim)}
 .where .diff{font-style:normal;margin-left:6px}
 .sum{margin:0;color:var(--soft);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.entry img{width:170px;height:112px;object-fit:cover;object-position:left top;border:1px solid var(--rule);margin-top:4px}
+.entry img{width:170px;height:112px;object-fit:cover;object-position:left top;border:1px solid var(--rule)}
 .entry img.sherlock-art{object-fit:contain;object-position:center;border:0}
-.more{margin:14px 0 0 calc(3rem + 16px)}
+.more{margin:6px 0 0}
 @media(max-width:700px){
   .cover{grid-template-columns:1fr;gap:8px;padding-top:0}
   .cover .shield{order:-1;width:130px}
   h1{font-size:46px}
-  .entry{grid-template-columns:2.4rem 1fr;gap:10px}
-  .entry img{grid-column:2}
-  .more{margin-left:calc(2.4rem + 10px)}
+  .entry{grid-template-columns:1fr}
 }
 </style>

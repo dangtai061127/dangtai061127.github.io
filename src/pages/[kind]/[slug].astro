@@ -3,12 +3,13 @@ import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { site } from '../../site';
 export async function getStaticPaths() {
-  const out: any[] = [];
-  for (const kind of ['writeups', 'blog'] as const) {
-    const posts = (await getCollection(kind, (p: any) => !p.data.draft)).sort((a: any, b: any) => +b.data.date - +a.data.date);
-    posts.forEach((post: any, i: number) => out.push({ params: { kind, slug: post.id }, props: { post, kind, next: posts[i - 1], prev: posts[i + 1] } }));
-  }
-  return out;
+  const all = (await getCollection('writeups', (p: any) => !p.data.draft)).sort((a: any, b: any) => +b.data.date - +a.data.date);
+  // previous/next stay inside the same list (Sherlocks, BTLO investigations, or the rest)
+  const group = (p: any) => p.data.tags.includes('Sherlock') ? 'sherlocks' : p.data.platform === 'BTLO' ? 'btlo' : 'other';
+  return all.map((post: any) => {
+    const same = all.filter((p: any) => group(p) === group(post)), i = same.indexOf(post);
+    return { params: { kind: 'writeups', slug: post.id }, props: { post, kind: 'writeups', next: same[i - 1], prev: same[i + 1] } };
+  });
 }
 const { post, kind, prev, next } = Astro.props;
 const d = post.data as any;

@@ -21,18 +21,6 @@ collections:
       - { name: tags, label: "Tags (add Sherlock to list it under Sherlocks)", widget: list, required: false }
       - { name: draft, label: "Draft (hidden from site)", widget: boolean, default: true }
       - { name: body, label: Content, widget: markdown }
-  - name: blog
-    label: Blog
-    folder: src/content/blog
-    create: true
-    extension: md
-    fields:
-      - { name: title, label: Title, widget: string }
-      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
-      - { name: summary, label: Summary, widget: text }
-      - { name: tags, label: Tags, widget: list, required: false }
-      - { name: draft, label: "Draft (hidden from site)", widget: boolean, default: true }
-      - { name: body, label: Content, widget: markdown }
   - name: profile
     label: Profile
     editor: { preview: false }
