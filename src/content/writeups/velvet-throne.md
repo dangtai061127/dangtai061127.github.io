@@ -4,6 +4,7 @@ date: 2026-12-09
 summary: An MFA push-bombing campaign gives an attacker access to an executive's account at a financial firm. A Go implant installed as a Windows service talks to its C2 over RC4, dumps LSASS to reach a SharePoint service account, stages a 7z archive of portfolio data and uploads it to a look-alike cloud domain.
 platform: HackTheBox
 category: Incident Response / Log Analysis
+image: /uploads/velvet-throne-logo.png
 featured: false
 tools:
   - VS Code
