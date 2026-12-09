@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Avatar from '../components/Avatar.astro';
 import { getCollection } from 'astro:content';
 import { links, profile } from '../site';
 const writeups = (await getCollection('writeups', (p: any) => !p.data.draft)).sort((a: any, b: any) => +b.data.date - +a.data.date);
@@ -25,7 +26,7 @@ const highlights = profile.achievements.slice(0, 3) as any[];
       </div>
       <div class="plats">{links.map(([l, h]) => <a href={h}>{l}</a>)}</div>
     </div>
-    <div class="shield"><img src="/logo.png" width="512" height="512" alt="Knight holding a sword whose hilt is a key" /></div>
+    <Avatar />
   </div>
 
   {chapters.map((c, ci) => (

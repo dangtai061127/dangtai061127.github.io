@@ -25,7 +25,7 @@ const gc = site.goatcounter !== 'YOUR-CODE';
 <main class:list={['wrap', { wide }]}><slot /></main>
 <footer><div class="wrap foot">
   <span>© {site.name}</span>
-  <span class="foot-links">{links.map(([l, h]) => <a href={h}>{l}</a>)}<a href="/rss.xml">RSS</a></span>
+  <span class="foot-links">{links.map(([l, h]) => <a href={h}>{l}</a>)}<a href="/rss.xml">RSS</a><a href="https://animatedwebs.com/templates/echo-bloom-festival-audio-reactive-hero?ref=credit">Motion by AnimatedWebs</a></span>
 </div></footer>
 <style is:global>
 :root{--paper:#F2ECD9;--panel:#E9E1C9;--sheet:#FBF8EE;--ink:#1B2220;--soft:#434C47;--dim:#5C645E;--rule:#B5A98A;--blue:#1B4B82;--disp:'Barlow Condensed',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'Source Serif 4',Georgia,serif}
@@ -52,8 +52,7 @@ h1,h2,h3,.title,.pager a{overflow-wrap:anywhere}
 h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.15}
 h1{font-size:2.8rem;margin:0 0 1.5rem}
 .dim{color:var(--dim)}
-/* the logo PNG has an opaque background: clip it to the shield */
-.shield img{display:block;width:100%;height:auto;clip-path:polygon(26.6% 11.8%,73.4% 11.8%,80.8% 18.9%,80.8% 58.4%,50% 88.7%,19.2% 58.4%,19.2% 18.9%)}
+.shield img{display:block;width:100%;height:auto;border-radius:50%;border:2px solid var(--ink)}
 .btn{display:inline-block;font:600 18px var(--disp);padding:9px 22px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);text-decoration:none;margin-right:10px}
 .btn:hover{background:var(--blue);border-color:var(--blue);text-decoration:none}
 .btn.o{background:none;color:var(--ink)}.btn.o:hover{background:var(--panel)}

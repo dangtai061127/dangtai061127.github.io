@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Avatar from '../components/Avatar.astro';
 import { links, profile, site } from '../site';
 const email = profile.links.email;
 const sections = ['experience', 'achievements', 'activities', 'education'].filter(s => (profile as any)[s].length);
@@ -8,7 +9,7 @@ const num = (s: string) => String(sections.indexOf(s) + 1).padStart(2, '0');
 <Base title="About">
   <div class="about">
     <div class="idc">
-      <div class="shield"><img src="/logo.png" width="512" height="512" alt="" /></div>
+      <Avatar alt="" />
       <div class="title">{site.name}</div><span class="tag">{profile.role}</span>
       <div class="plats">{links.map(([l, h]) => <a href={h}>{l}</a>)}</div>
       {profile.cv && <a class="btn" href={profile.cv}>Download CV</a>}
