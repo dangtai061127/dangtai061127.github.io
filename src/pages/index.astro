@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Socials from '../components/Socials.astro';
 import Avatar from '../components/Avatar.astro';
 import { getCollection } from 'astro:content';
 import { links, profile } from '../site';
@@ -25,7 +26,7 @@ const highlights = profile.achievements.slice(0, 3) as any[];
         <a class:list={['btn', { o: profile.cv }]} href="/btlo/">BTLO Investigations</a>
         <a class="btn o" href="/sherlocks/">HTB Sherlocks</a>
       </div>
-      <div class="plats">{links.map(([l, h]) => <a href={h}>{l}</a>)}</div>
+      <Socials />
     </div>
     <Avatar />
   </div>

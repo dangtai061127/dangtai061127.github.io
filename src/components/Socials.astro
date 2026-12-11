@@ -1,0 +1,30 @@
+---
+import { links } from '../site';
+const { stack = false } = Astro.props;
+// brand colours: [background, text]; anything not listed falls back to the site's ink
+const brand: Record<string, [string, string]> = {
+  GitHub: ['#24292f', '#ffffff'],
+  LinkedIn: ['#0a66c2', '#ffffff'],
+  TryHackMe: ['#c62828', '#ffffff'],
+  HackTheBox: ['#9fef00', '#141d2b'],
+  CyberDefenders: ['#1d4e89', '#ffffff'],
+  BTLO: ['#2563a8', '#ffffff'],
+  Email: ['var(--blue)', '#ffffff'],
+};
+---
+<div class:list={['socials', { stack }]}>
+  {links.map(([label, href]) => {
+    const [bg, fg] = brand[label] ?? ['var(--ink)', 'var(--paper)'];
+    return <a class="soc" href={href} style={`--bg:${bg};--fg:${fg}`}>{label}</a>;
+  })}
+</div>
+
+<style>
+.socials{display:flex;flex-wrap:wrap;gap:12px}
+.socials.stack{flex-direction:column}
+.soc{display:inline-flex;justify-content:center;align-items:center;font:600 17px/1 var(--disp);letter-spacing:.03em;padding:11px 18px;background:var(--bg);color:var(--fg);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.stack .soc{width:100%}
+.soc:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);text-decoration:none}
+.soc:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+@media(prefers-reduced-motion:reduce){.soc{transition:none}}
+</style>
