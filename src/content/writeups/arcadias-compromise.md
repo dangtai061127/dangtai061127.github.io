@@ -4,6 +4,7 @@ date: 2026-12-12
 summary: An attacker guesses the way into a server over RDP on a non-default port, runs a loader that pulls SafetyKatz from their own machine to read stored credentials, adds a backdoor administrator and pivots to a second host with a saved RDP password. DPAPI decryption and the RDP bitmap cache show what was taken and seen.
 platform: HackTheBox
 category: Incident Response / Windows Forensics
+image: /uploads/arcadias-compromise-logo.png
 featured: false
 tools:
   - Registry Explorer
