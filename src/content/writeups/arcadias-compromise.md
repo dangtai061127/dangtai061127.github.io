@@ -6,6 +6,17 @@ platform: HackTheBox
 category: Incident Response / Windows Forensics
 image: /uploads/arcadias-compromise-logo.png
 featured: false
+skills:
+  - "Windows forensics: Windows Registry analysis"
+  - "Windows forensics: Windows Event Log analysis"
+  - "Windows forensics: Execution artefact analysis (MFT, Prefetch, SRUM)"
+  - "Windows forensics: DPAPI and RDP bitmap cache recovery"
+  - "Incident response: Credential access and dumping"
+  - "Incident response: Lateral movement analysis (RDP)"
+  - "Incident response: Persistence analysis"
+  - "Investigation and reporting: Initial access and root cause analysis"
+  - "Investigation and reporting: Incident timeline reconstruction"
+  - "Investigation and reporting: MITRE ATT&CK mapping"
 tools:
   - Registry Explorer
   - Hayabusa
@@ -30,16 +41,7 @@ tags:
 draft: false
 ---
 
-|  |  |
-| --- | --- |
-| **Platform** | Hack The Box (Sherlock) |
-| **Lab** | Arcadia's Compromise |
-| **Category** | Incident Response / Windows Forensics |
-| **Author** | Đặng Đắc Tài |
-| **Date** | 12/12/2026 |
-| **Victim** | Windows host `Schematics`, account `SchematicsAdmin` |
-
-***
+**Victim:** Windows host `Schematics`, account `SchematicsAdmin`
 
 ## Scenario
 

@@ -2,5 +2,36 @@
 const { alt = 'Avatar' } = Astro.props;
 ---
 <div class="shield avatar">
-  <img src="/logo.png" width="512" height="512" {alt} />
+  <span class="ring dashed" aria-hidden="true"></span>
+  <span class="ring orbit" aria-hidden="true"></span>
+  <span class="ring pulse" aria-hidden="true"></span>
+  <img src="/logo.png?v=2" width="512" height="512" {alt} />
+  {['4624', 'T1078', '.evtx'].map(t => <i class="tok" aria-hidden="true">{t}</i>)}
 </div>
+
+<style>
+.avatar{position:relative;padding:9%}
+.avatar img{position:relative}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.dashed{inset:4%;border:1.5px dashed var(--ink);opacity:.55}
+.orbit{inset:0;border:1px solid var(--rule)}
+.orbit::before,.orbit::after{content:'';position:absolute;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%}
+.orbit::before{top:-5px;background:var(--blue)}
+.orbit::after{bottom:-4px;width:8px;height:8px;background:var(--ink)}
+.pulse{inset:9%;border:2px solid var(--blue);opacity:0}
+.tok{position:absolute;font:500 12px/1 var(--mono);font-style:normal;padding:3px 6px;background:var(--sheet);border:1px solid var(--ink);box-shadow:2px 2px 0 var(--rule)}
+.tok:nth-of-type(1){top:8%;left:-2%}
+.tok:nth-of-type(2){top:22%;right:-5%}
+.tok:nth-of-type(3){bottom:9%;left:1%}
+@media(prefers-reduced-motion:no-preference){
+  .dashed{animation:spin 40s linear infinite}
+  .orbit{animation:spin 14s linear infinite reverse}
+  .pulse{animation:pulse 3.6s ease-out infinite}
+  .tok{animation:float 5s ease-in-out infinite alternate}
+  .tok:nth-of-type(2){animation-delay:-1.7s}
+  .tok:nth-of-type(3){animation-delay:-3.4s}
+}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.16);opacity:0}}
+@keyframes float{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+</style>

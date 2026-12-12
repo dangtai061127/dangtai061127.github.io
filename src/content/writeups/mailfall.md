@@ -7,6 +7,19 @@ difficulty: ''
 category: Incident Response / Digital Forensics
 image: https://blueteamlabs.online/storage/labs/69c67ae7ade4451d11cec688bf0f6ef4e2c8ebc4.png
 featured: false
+skills:
+  - "Windows forensics: Windows Event Log analysis"
+  - "Windows forensics: Execution artefact analysis (MFT, Prefetch, SRUM)"
+  - "Log analysis: Web, WAF and IIS log analysis"
+  - "Malware analysis: Web shell analysis"
+  - "Incident response: Persistence analysis"
+  - "Incident response: Privilege escalation analysis"
+  - "Incident response: Phishing analysis"
+  - "Investigation and reporting: Initial access and root cause analysis"
+  - "Investigation and reporting: Incident timeline reconstruction"
+  - "Investigation and reporting: IOC extraction"
+  - "Investigation and reporting: MITRE ATT&CK mapping"
+  - "Investigation and reporting: Incident reporting"
 tools:
   - EvtxECmd
   - MFTECmd
@@ -34,16 +47,7 @@ tags:
 draft: false
 ---
 
-|||
-|---|---|
-| **Platform** | Blue Team Labs Online (BTLO) |
-| **Lab** | MailFall |
-| **Category** | Incident Response / Digital Forensics |
-| **Author** | Đặng Đắc Tài |
-| **Date** | 12/11/2026 |
-| **Victim** | `MAIL01.SOPRANOS.local` (SmarterMail, `192.168.45.136`) |
-
-***
+**Victim:** `MAIL01.SOPRANOS.local` (SmarterMail, `192.168.45.136`)
 
 ## 1. TL;DR
 

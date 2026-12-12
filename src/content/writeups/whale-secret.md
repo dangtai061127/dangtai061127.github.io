@@ -6,6 +6,13 @@ platform: HackTheBox
 category: Incident Response / Container Forensics
 image: /uploads/whale-secret-logo.png
 featured: false
+skills:
+  - "Linux and container forensics: Linux incident response triage (UAC)"
+  - "Linux and container forensics: Docker container forensics"
+  - "Log analysis: Web, WAF and IIS log analysis"
+  - "Malware analysis: Reverse shell payload analysis"
+  - "Investigation and reporting: Initial access and root cause analysis"
+  - "Investigation and reporting: MITRE ATT&CK mapping"
 tools:
   - UAC triage
   - Docker container logs
@@ -26,16 +33,7 @@ tags:
 draft: false
 ---
 
-|  |  |
-| --- | --- |
-| **Platform** | Hack The Box (Sherlock) |
-| **Lab** | Whale Secret |
-| **Category** | Incident Response / Container Forensics |
-| **Author** | Đặng Đắc Tài |
-| **Date** | 05/12/2026 |
-| **Victim** | Linux server running Apache Superset in Docker (`192.168.194.128`) |
-
-***
+**Victim:** Linux server running Apache Superset in Docker (`192.168.194.128`)
 
 ## Scenario
 

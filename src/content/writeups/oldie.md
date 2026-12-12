@@ -6,6 +6,16 @@ platform: HackTheBox
 category: Incident Response / Linux Forensics
 image: /uploads/oldie-logo.png
 featured: false
+skills:
+  - "Linux and container forensics: Linux incident response triage (UAC)"
+  - "Linux and container forensics: Linux filesystem timeline analysis"
+  - "Malware analysis: Ransomware investigation"
+  - "Incident response: Persistence analysis"
+  - "Incident response: Privilege escalation analysis"
+  - "Incident response: Data exfiltration investigation"
+  - "Investigation and reporting: Initial access and root cause analysis"
+  - "Investigation and reporting: Incident timeline reconstruction"
+  - "Investigation and reporting: MITRE ATT&CK mapping"
 tools:
   - UAC triage
   - mactime
@@ -30,16 +40,7 @@ tags:
 draft: false
 ---
 
-|  |  |
-| --- | --- |
-| **Platform** | Hack The Box (Sherlock) |
-| **Lab** | Oldie |
-| **Category** | Incident Response / Linux Forensics |
-| **Author** | Đặng Đắc Tài |
-| **Date** | 04/12/2026 |
-| **Victim** | Linux server, user `irek` (`192.168.112.150`) |
-
-***
+**Victim:** Linux server, user `irek` (`192.168.112.150`)
 
 ## Scenario
 

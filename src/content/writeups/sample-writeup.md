@@ -4,8 +4,20 @@ date: 2026-10-26
 summary: Khaled downloaded a fake agentic coding ebook from a malicious search result, leading to a malware infection. The investigation focuses on tracing the attack, identifying persistence and suspicious activity, recovering deleted evidence, and determining the overall impact.
 platform: BTLO
 difficulty: Hard
-category: Digital Forensics
+category: Digital Forensics / Malware Triage
 image: https://blueteamlabs.online/storage/labs/744b7fa51d046f8e20a051292979222f9c76e481.png
+skills:
+  - "Windows forensics: Windows Registry analysis"
+  - "Windows forensics: Execution artefact analysis (MFT, Prefetch, SRUM)"
+  - "Malware analysis: Script deobfuscation (PowerShell, JavaScript, Python)"
+  - "Malware analysis: .NET reverse engineering"
+  - "Malware analysis: Process injection analysis"
+  - "Incident response: Persistence analysis"
+  - "Investigation and reporting: Initial access and root cause analysis"
+  - "Investigation and reporting: Incident timeline reconstruction"
+  - "Investigation and reporting: IOC extraction"
+  - "Investigation and reporting: MITRE ATT&CK mapping"
+  - "Investigation and reporting: Incident reporting"
 tools:
   - EZ tools
   - de4dot
@@ -18,16 +30,7 @@ tags: [DFIR, Malware analysis, Digital forensics]
 draft: false
 ---
 
-|||
-|---|---|
-| **Platform** | Blue Team Labs Online (BTLO) |
-| **Lab** | Hollow Chapter |
-| **Category** | Digital Forensics / Malware Triage |
-| **Author** | Đặng Đắc Tài |
-| **Date** | 5/11/2026 |
-| **Victim** | `khaled.allam` |
-
-***
+**Victim:** `khaled.allam`
 
 ## 1. TL;DR
 

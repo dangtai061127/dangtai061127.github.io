@@ -13,14 +13,33 @@ const tally = (pick: (c: any) => string[]): [string, any[]][] => {
   for (const c of cases) for (const k of new Set(pick(c).map(x => x.trim()).filter(Boolean))) m.set(k, [...(m.get(k) ?? []), c]);
   return [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 };
-const areas = tally(c => (c.data.category ?? '').split(' / '));
-// merge near-duplicates and leave out plain editors, so the list reads as skills
+// each writeup lists its skills as "Group: Skill"
+const skills = tally(c => c.data.skills);
+const groups = [...new Set(skills.map(([k]) => k.split(': ')[0]))].map(name => ({
+  name,
+  items: skills.filter(([k]) => k.startsWith(`${name}: `)).map(([k, cs]) => [k.slice(name.length + 2), cs] as const),
+  n: cases.filter((c: any) => c.data.skills.some((s: string) => s.startsWith(`${name}: `))).length,
+})).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+// merge near-duplicates and leave out plain editors and log sources, so the list reads as tools
+const shell = 'Shell text tools (grep, awk, sort, uniq, strings)';
 const toolAlias: Record<string, string | null> = {
-  grep: 'Shell text tools (grep, awk, sort, uniq, strings)', awk: 'Shell text tools (grep, awk, sort, uniq, strings)', sort: 'Shell text tools (grep, awk, sort, uniq, strings)',
-  uniq: 'Shell text tools (grep, awk, sort, uniq, strings)', strings: 'Shell text tools (grep, awk, sort, uniq, strings)', 'strings output': 'Shell text tools (grep, awk, sort, uniq, strings)',
-  'EZ tools': 'Eric Zimmerman tools', 'VS Code': null,
+  grep: shell, awk: shell, sort: shell, uniq: shell, strings: shell, 'strings output': shell,
+  'EZ tools': 'Eric Zimmerman tools', 'VS Code': null, 'Docker container logs': null,
+};
+const toolKinds: Record<string, string[]> = {
+  'Windows artefacts': ['Eric Zimmerman tools', 'EvtxECmd', 'MFTECmd', 'PECmd', 'SrumECmd', 'Registry Explorer', 'bmc-tools'],
+  'Triage and timelines': ['Timeline Explorer', 'Hayabusa', 'UAC triage', 'mactime'],
+  'Memory and network': ['Volatility 3', 'MemProcFS', 'Wireshark'],
+  'Malware and reversing': ['dnSpy', 'de4dot', 'binwalk', 'Hybrid Analysis'],
+  'Data and scripting': ['CyberChef', shell, 'Python', 'Node.js', 'DB Browser for SQLite'],
+  'Credentials and recovery': ['Impacket secretsdump', 'mimikatz (DPAPI)', 'CrackStation', 'SentinelOne Cl0p ELF decryptor'],
 };
 const tools = tally(c => c.data.tools.flatMap((t: string) => t.split(' / ')).map((t: string) => t.trim()).map((t: string) => (t in toolAlias ? toolAlias[t] : t)).filter(Boolean) as string[]);
+// a tool missing from toolKinds still shows, under "Other"
+const listed = Object.values(toolKinds).flat();
+const toolset = [...Object.entries(toolKinds), ['Other', tools.map(([n]) => n).filter(n => !listed.includes(n))] as const]
+  .map(([kind, names]) => [kind, tools.filter(([n]) => names.includes(n))] as const)
+  .filter(([, list]) => list.length);
 const techs = tally(c => c.data.mitre).slice(0, 8);
 const nTech = new Set(cases.flatMap((c: any) => c.data.mitre)).size;
 const nBtlo = cases.filter((c: any) => c.data.platform === 'BTLO').length;
@@ -58,26 +77,40 @@ const num = (s: string) => String(sections.indexOf(s) + 1).padStart(2, '0');
 
       <section>
         <div class="h"><small>{num('skills')}</small><h2>Skills</h2></div>
-        <p class="lede">Counted from the {cases.length} investigations on this site: {nBtlo} BTLO case files and {nSherlock} HTB Sherlocks. Each area links to the cases where I used it.</p>
+        <p class="lede">Drawn from the {cases.length} investigations on this site: {nBtlo} BTLO case files and {nSherlock} HTB Sherlocks. Pick a tag to filter; every skill links to the cases that show it.</p>
 
-        <h3 class="sub">Focus areas</h3>
-        <div class="rows">
-          {areas.map(([name, cs]) => (
-            <div class="row"><b>{name}</b><span class="cnt">{cs.length} {cs.length === 1 ? 'case' : 'cases'}</span>
-              <span class="cs">{cs.map((c: any, i: number) => <><a href={`/writeups/${c.id}/`}>{c.data.title}</a>{i < cs.length - 1 ? ', ' : ''}</>)}</span></div>
-          ))}
+        <div id="filters" role="group" aria-label="Filter skills by tag">
+          <button class="chip" aria-pressed="true" data-tag="">All</button>
+          {[...groups.map(g => g.name), 'Toolset', 'ATT&CK'].map(n => <button class="chip" aria-pressed="false" data-tag={n}>{n}</button>)}
         </div>
 
-        <h3 class="sub">Tools</h3>
-        <ul class="chips">
-          {tools.map(([name, cs]) => <li title={cs.map((c: any) => c.data.title).join(', ')}>{name}{cs.length > 1 && <small> ×{cs.length}</small>}</li>)}
-        </ul>
-
-        <h3 class="sub">ATT&amp;CK techniques <span class="dim">({nTech} seen, most frequent shown)</span></h3>
-        <div class="rows">
-          {techs.map(([id, cs]) => (
-            <div class="row"><a class="tid" href={attackUrl(id)}>{id}</a><b>{attack[id] ?? ''}</b><span class="cnt">{cs.length} {cs.length === 1 ? 'case' : 'cases'}</span></div>
+        <div class="skills">
+          {groups.map(g => (
+            <article class="skill" data-tag={g.name}>
+              <header><h3>{g.name}</h3><span class="cnt">{g.n} {g.n === 1 ? 'case' : 'cases'}</span></header>
+              <ul>
+                {g.items.map(([skill, cs]) => (
+                  <li><b>{skill}</b><span class="ev-links">{cs.map((c: any) => <a href={`/writeups/${c.id}/`}>{c.data.title}</a>)}</span></li>
+                ))}
+              </ul>
+            </article>
           ))}
+
+          <article class="skill full" data-tag="Toolset">
+            <header><h3>Toolset</h3><span class="cnt">{tools.length} tools used in the cases</span></header>
+            {toolset.map(([kind, list]) => (
+              <div class="kind"><b>{kind}</b>
+                <ul class="chips">{list.map(([name, cs]) => <li title={cs.map((c: any) => c.data.title).join(', ')}>{name}{cs.length > 1 && <small> ×{cs.length}</small>}</li>)}</ul>
+              </div>
+            ))}
+          </article>
+
+          <article class="skill full" data-tag="ATT&CK">
+            <header><h3>ATT&amp;CK techniques</h3><span class="cnt">{nTech} seen, most frequent shown</span></header>
+            <ul class="chips">
+              {techs.map(([id, cs]) => <li><a class="tid" href={attackUrl(id)}>{id}</a> {attack[id] ?? ''}<small> ×{cs.length}</small></li>)}
+            </ul>
+          </article>
         </div>
       </section>
 
@@ -129,30 +162,48 @@ const num = (s: string) => String(sections.indexOf(s) + 1).padStart(2, '0');
   </div>
 </Base>
 
+<script is:inline>
+const bar=document.getElementById('filters');
+bar.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.querySelectorAll('.skill').forEach(c=>{
+    c.hidden=!!b.dataset.tag&&c.dataset.tag!==b.dataset.tag;
+    c.classList.toggle('full',c.dataset.tag===b.dataset.tag||c.dataset.tag==='Toolset'||c.dataset.tag==='ATT&CK');
+  });
+});
+</script>
+
 <style>
 .about{display:grid;grid-template-columns:240px 1fr;gap:48px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .idc{align-self:start;border-block:1px solid var(--ink);padding:16px 0 22px}
-.idc .shield{width:180px;margin:0 auto}
+.idc :global(.shield){width:210px;margin:0 auto}
 .idc .title{font:700 28px/1.2 var(--disp)}
 .idc .tag{font-style:italic;color:var(--soft)}
 .idc .tag{display:block;margin-bottom:6px}
-.idc .socials{margin:18px 0}
+.idc :global(.socials){margin:18px 0}
 .idc .btn{display:block;text-align:center;margin:0}
 .intro{font-size:23px;line-height:1.55;margin:0}
 .lede{margin:0 0 6px;color:var(--soft)}
-.sub{font:700 20px/1.2 var(--disp);letter-spacing:.04em;text-transform:uppercase;margin:26px 0 8px;color:var(--ink)}
-.sub .dim{font:italic 400 15px var(--serif);text-transform:none;letter-spacing:0}
-.rows{border-top:1px solid var(--rule)}
-.row{display:grid;grid-template-columns:minmax(0,11rem) 6rem 1fr;gap:4px 14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule)}
-.row b{font:600 19px/1.25 var(--disp)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.skill{background:var(--sheet);border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--rule);padding:14px 18px}
+.full{grid-column:1/-1}
+.skill header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.skill h3{font-size:23px;margin:0}
 .cnt{font-size:15px;font-style:italic;color:var(--dim)}
-.cs{font-size:16px}
-.row:has(.tid){grid-template-columns:6.5rem minmax(0,1fr) 6rem}
-.tid{font:500 15px var(--mono)}
-.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.chips li{border:1px solid var(--ink);background:var(--sheet);padding:3px 10px;font:500 15px var(--mono)}
+.skill ul{list-style:none;margin:0;padding:0}
+.skill li b{display:block;font:600 18px/1.3 var(--disp)}
+.skill>ul>li{padding:6px 0;border-bottom:1px solid var(--rule)}
+.skill>ul>li:last-child{border-bottom:0}
+.ev-links{display:flex;flex-wrap:wrap;gap:0 12px;font-size:14px}
+.kind{padding:6px 0 10px}
+.kind>b{display:block;font:600 18px/1.3 var(--disp);margin-bottom:6px}
+.skill .chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid var(--ink);background:var(--paper);padding:3px 10px;font:500 14px var(--mono);transition:transform .12s,box-shadow .12s}
+.chips li:hover{transform:translateY(-2px);box-shadow:0 3px 0 var(--blue)}
 .chips small{color:var(--blue);font-size:13px}
+@media(prefers-reduced-motion:reduce){.chips li{transition:none}}
 section{padding-top:44px}
 section:first-of-type{padding-top:0}
 .ev,.edu,.two>div{padding:0 0 20px}
@@ -167,9 +218,7 @@ section:first-of-type{padding-top:0}
 .cta b{font:700 28px/1.2 var(--disp)}
 .cta .btn{margin:0;white-space:nowrap}
 @media(max-width:860px){
-  .about,.ach,.two{grid-template-columns:1fr}
-  .row,.row:has(.tid){grid-template-columns:1fr auto}
-  .cs{grid-column:1/-1}
+  .about,.ach,.two,.skills{grid-template-columns:minmax(0,1fr)}
   .about{gap:32px}
   .intro{font-size:20px}
   .cta{flex-direction:column;align-items:flex-start}

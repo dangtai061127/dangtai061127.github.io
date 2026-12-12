@@ -7,6 +7,17 @@ difficulty: Hard
 category: Incident Response / Malware Analysis
 image: https://blueteamlabs.online/storage/labs/d6a8cc0824a04a6bbb4624f1c8d89ee80d6962b9.png
 featured: false
+skills:
+  - "Malware analysis: Script deobfuscation (PowerShell, JavaScript, Python)"
+  - "Malware analysis: Command and control (C2) analysis"
+  - "Memory and network forensics: Memory forensics (Volatility 3, MemProcFS)"
+  - "Memory and network forensics: Network traffic analysis (Wireshark)"
+  - "Incident response: Data exfiltration investigation"
+  - "Investigation and reporting: Initial access and root cause analysis"
+  - "Investigation and reporting: Incident timeline reconstruction"
+  - "Investigation and reporting: IOC extraction"
+  - "Investigation and reporting: MITRE ATT&CK mapping"
+  - "Investigation and reporting: Incident reporting"
 tools:
   - Volatility 3
   - MemProcFS
@@ -35,16 +46,7 @@ tags:
 draft: false
 ---
 
-|  |  |
-| --- | --- |
-| **Platform** | Blue Team Labs Online (BTLO) |
-| **Lab** | TXDrop |
-| **Category** | Incident Response / Malware Analysis |
-| **Author** | Đặng Đắc Tài |
-| **Date** | 16/11/2026 |
-| **Victim** | `EZ-CERT`, user `khaled.allam` (`192.168.45.128`) |
-
-***
+**Victim:** `EZ-CERT`, user `khaled.allam` (`192.168.45.128`)
 
 ## 1. TL;DR
 

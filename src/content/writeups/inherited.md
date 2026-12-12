@@ -7,6 +7,16 @@ difficulty: Hard
 category: Incident Response / Log Analysis
 image: https://blueteamlabs.online/storage/labs/77f1b8381799feb3be2c551063fbfb5ab79ebdaa.png
 featured: false
+skills:
+  - "Log analysis: Authentication and identity log analysis"
+  - "Log analysis: Web, WAF and IIS log analysis"
+  - "Incident response: Account takeover and MFA abuse"
+  - "Incident response: Impact and scope assessment"
+  - "Investigation and reporting: Initial access and root cause analysis"
+  - "Investigation and reporting: Incident timeline reconstruction"
+  - "Investigation and reporting: IOC extraction"
+  - "Investigation and reporting: MITRE ATT&CK mapping"
+  - "Investigation and reporting: Incident reporting"
 tools:
   - Timeline Explorer
   - awk / sort / uniq
@@ -25,17 +35,7 @@ tags:
 draft: false
 ---
 
-|||
-|---|---|
-| **Platform** | Blue Team Labs Online (BTLO) |
-| **Lab** | Inherited |
-|**Difficulty** | Hard | 
-| **Category** | Incident Response / Log Analysis |
-| **Author** | Đặng Đắc Tài |
-| **Date** | 6/11/2026 |
-| **Victim** | Halvard Trust Bank, customer `r.tannous` (Rana Tannous) |
-
-***
+**Victim:** Halvard Trust Bank, customer `r.tannous` (Rana Tannous)
 
 ## 1. TL;DR
 

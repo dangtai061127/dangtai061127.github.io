@@ -6,6 +6,18 @@ platform: HackTheBox
 category: Incident Response / Log Analysis
 image: /uploads/velvet-throne-logo.png
 featured: false
+skills:
+  - "Windows forensics: Sysmon analysis"
+  - "Windows forensics: Windows Event Log analysis"
+  - "Log analysis: Authentication and identity log analysis"
+  - "Log analysis: Proxy and DNS log analysis"
+  - "Malware analysis: Command and control (C2) analysis"
+  - "Incident response: Account takeover and MFA abuse"
+  - "Incident response: Credential access and dumping"
+  - "Incident response: Persistence analysis"
+  - "Incident response: Data exfiltration investigation"
+  - "Investigation and reporting: Initial access and root cause analysis"
+  - "Investigation and reporting: MITRE ATT&CK mapping"
 tools:
   - VS Code
   - grep / awk
@@ -26,16 +38,7 @@ tags:
 draft: false
 ---
 
-|  |  |
-| --- | --- |
-| **Platform** | Hack The Box (Sherlock) |
-| **Lab** | VelvetThrone |
-| **Category** | Incident Response / Log Analysis |
-| **Author** | Đặng Đắc Tài |
-| **Date** | 09/12/2026 |
-| **Victim** | Axiom Financial Partners (`AXIOMFP`), workstation `EXEC-WKSTN-01` |
-
-***
+**Victim:** Axiom Financial Partners (`AXIOMFP`), workstation `EXEC-WKSTN-01`
 
 ## Scenario
 

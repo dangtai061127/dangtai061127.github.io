@@ -11,7 +11,7 @@ const gc = site.goatcounter !== 'YOUR-CODE';
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{title ? `${title} | ${site.name}` : site.name}</title>
   <meta name="description" content={desc} />
-  <link rel="icon" href="/logo.png" />
+  <link rel="icon" href="/logo.png?v=2" />
   <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
@@ -25,7 +25,7 @@ const gc = site.goatcounter !== 'YOUR-CODE';
 <main class:list={['wrap', { wide }]}><slot /></main>
 <footer><div class="wrap foot">
   <span>© {site.name}</span>
-  <span class="foot-links">{links.map(([l, h]) => <a href={h}>{l}</a>)}<a href="/rss.xml">RSS</a><a href="https://animatedwebs.com/templates/echo-bloom-festival-audio-reactive-hero?ref=credit">Motion by AnimatedWebs</a></span>
+  <span class="foot-links">{links.map(([l, h]) => <a href={h}>{l}</a>)}<a href="/rss.xml">RSS</a></span>
 </div></footer>
 <style is:global>
 :root{--paper:#F2ECD9;--panel:#E9E1C9;--sheet:#FBF8EE;--ink:#1B2220;--soft:#434C47;--dim:#5C645E;--rule:#B5A98A;--blue:#1B4B82;--disp:'Barlow Condensed',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'Source Serif 4',Georgia,serif}
@@ -66,6 +66,23 @@ h1{font-size:2.8rem;margin:0 0 1.5rem}
 .card:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--blue);text-decoration:none}
 .card:hover h2,.card:hover h3{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.btn,.btn::after,.card{transition:none}}
+/* small motion, only for visitors who have not asked for less; content stays visible where a feature is unsupported */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  main>*,.about>div>section,.cover>div>*{animation:rise .5s ease-out backwards}
+  .cover>div>:nth-child(2){animation-delay:.08s}.cover>div>:nth-child(3){animation-delay:.16s}.cover>div>:nth-child(4){animation-delay:.24s}
+  nav[aria-label=Main] a{background:linear-gradient(var(--blue),var(--blue)) left bottom/0 2px no-repeat;transition:background-size .2s,color .2s}
+  nav[aria-label=Main] a:hover{background-size:100% 2px}
+  .chip{transition:transform .12s,background-color .15s,color .15s}
+  button.chip:hover{transform:translateY(-2px)}
+  @supports (animation-timeline:view()){
+    .card,.skill{animation:reveal linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+    body:has(.prose)::before{content:'';position:fixed;inset:0 0 auto;height:4px;background:var(--blue);transform-origin:left;z-index:10;animation:grow linear;animation-timeline:scroll()}
+  }
+}
+@keyframes rise{from{opacity:0;translate:0 14px}}
+@keyframes reveal{from{opacity:0;translate:0 24px}}
+@keyframes grow{from{transform:scaleX(0)}}
 .plats{display:flex;flex-wrap:wrap;gap:18px}
 .diff{display:inline-block;font:600 14px/1.3 var(--disp);padding:0 7px;border:1px solid currentColor;color:var(--soft)}
 .diff.easy{color:#27603A}.diff.medium{color:#7A5000}.diff.hard{color:#8E2B2B}.diff.insane{color:#553083}

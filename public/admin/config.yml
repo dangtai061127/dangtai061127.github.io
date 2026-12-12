@@ -16,6 +16,7 @@ collections:
       - { name: category, label: Category, widget: string, required: false }
       - { name: image, label: "Theme image", widget: image, required: false }
       - { name: featured, label: "Featured on home page", widget: boolean, required: false, default: false }
+      - { name: skills, label: "Skills shown on About (Group: Skill, e.g. Log analysis: Timeline reconstruction)", widget: list, required: false }
       - { name: tools, label: Tools, widget: list, required: false }
       - { name: mitre, label: "MITRE ATT&CK IDs (e.g. T1059.001)", widget: list, required: false }
       - { name: tags, label: "Tags (add Sherlock to list it under Sherlocks)", widget: list, required: false }
